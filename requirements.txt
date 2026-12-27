@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+pandas
+numpy
+xgboost
+streamlit
+plotly
+ruptures
+river
+requests
+scikit-learn
