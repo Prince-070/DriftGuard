@@ -10,7 +10,7 @@ st.set_page_config(
     layout="wide"
 )
 
-API = "http://127.0.0.1:8000"
+API = "https://driftguard-n0rh.onrender.com"
 
 # Get data from FastAPI
 @st.cache_data(ttl=60)
@@ -18,7 +18,7 @@ def get_data(endpoint):
 
     response = requests.get(
         f"{API}/{endpoint}",
-        timeout=30
+        timeout=120
     )
 
     response.raise_for_status()
@@ -482,4 +482,6 @@ try:
 
 except requests.RequestException as error:
 
-    st.error(f"Monitoring failed: {error}")
+    st.error(f"Backend connection error: {error}")
+
+    st.stop()
